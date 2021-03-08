@@ -1,0 +1,2 @@
+* `include/kernels/dslash_ndeg_twisted_clover[_preconditioned].cuh` the per-idx kernel itself
+* `lib/dslash_ndeg_twisted_clover[_preconditioned].cu` the functor with the instantiator in the `apply()` function
