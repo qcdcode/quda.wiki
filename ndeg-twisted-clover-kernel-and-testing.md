@@ -8,4 +8,4 @@
 
 * `include/dslash_quda.h` -> signature definitions for `ApplyNdegTwistedClover` and `ApplyNdegTwistedCloverPreconditioned` driver functions
 
-* `tests/host_reference/dslash_reference.cpp` -> reference CPU implementation for tests
+* `tests/host_reference/dslash_reference.cpp` and `tests/host_reference/clover_reference.cpp` -> reference CPU implementation for tests
