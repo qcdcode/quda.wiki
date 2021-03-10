@@ -1,8 +1,12 @@
+## per-index kernel
+
 * `include/kernels/dslash_ndeg_twisted_clover[_preconditioned].cuh` the per-idx kernel itself and its argument struct
 
   - `NdegTwistedCloverArg` extends `WilsonArg`, the latter of which sets the parameters for the Wilson operator employed by `NdegTwistedClover`.
 
   - `nDegTwistedClover` extends `dslash_default` an implements the per-site functor via `operator()`, which takes the arguments `int idx`, `int flavor` and `int parity`
+
+## functor
 
 * `lib/dslash_ndeg_twisted_clover[_preconditioned].cu` the functor with the instantiator in the `apply()` function
 
@@ -16,7 +20,18 @@
 
   - the `ApplyNdegTwistedClover` free function finally is the interface without any template arguments to apply the operator
 
+## build system
+
 * `CMakeLists.txt` -> `QUDA_DIRAC_NDEG_TWISTED_CLOVER` CMake variable to enable the dslash
+
+* `lib/CMakeLists.txt` define the source files for the library
+
+  - the source file `dslash_ndeg_twisted_clover.cu` is added to the CMake variable `QUDA_OBS`
+
+  - CMake variable `QUDA_DIRAC_NDEG_TWISTED_CLOVER` controls whether individual kernel functions are compiled and linked into the library (this is a courtesy to those not using certain operators, as compile times can be very long)
+    * `target_compile_definitions(quda PUBLIC GPU_NDEG_TWISTED_CLOVER_DIRAC)`
+
+## tests
 
 * `tests/utils/command_line_params.cpp` -> `dslash_type_map` enable testing of ndeg twisted clover (note interaction with `twist_flavor_type_map` -> ndeg-twisted-clover likely `QUDA_TWISTED_CLOVER_DSLASH & QUDA_TWIST_NONDEG_DOUBLET`
 
