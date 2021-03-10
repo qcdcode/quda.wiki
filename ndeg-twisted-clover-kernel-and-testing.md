@@ -1,3 +1,5 @@
+Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twisted-clover
+
 ## per-index kernel
 
 * `include/kernels/dslash_ndeg_twisted_clover[_preconditioned].cuh` the per-idx kernel itself and its argument struct
