@@ -8,7 +8,7 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
 * the (template) argument `xpay` or `arg.xpay` is used to differentiate between the additive (`xpay=true`) or non-additive application of the stencil piece of the operator in question. For the actions that we employ, only the case `xpay=true` is relevant as we generally have something like `out = (1 + mass + clover + a * hopping) in`. Only for the Wilson operator does it really make sense to also implement the case `out = a * D_W x`, where `D_W` is basically the hopping matrix.
 
-* the `ColorSpinor` struct (`include/color_spinor.h`) is equipped with the functions `gamma(dim)` and `igamma(dim)` which apply the gamma matrices (in hardcoded DeGrand-Rossi basis) to the spinor in question. The argument `dim` takes values `[0,1,2,3,4] <-> [x,y,z,t,g5]`.
+* the `ColorSpinor` struct (`include/color_spinor.h`) is equipped with the functions `gamma(dim)` and `igamma(dim)` which apply the gamma matrices (in hardcoded DeGrand-Rossi basis) to the spinor in question (the `igamma` function applies the gamma matrix multiplied by the imaginary unit). The argument `dim` takes values `[0,1,2,3,4] <-> [x,y,z,t,g5]`.
 
 * the inline function `i_(complex<real> & a)` of `include/complex_quda.h` returns a complex number multiplied by the imaginary unit
 
