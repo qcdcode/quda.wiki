@@ -6,7 +6,9 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
 * for usage in the even-odd-preconditioned operator, the enum values `QUDA_TWIST_GAMMA5_DIRECT` and `QUDA_TWIST_GAMMA5_INVERSE` are used to differentiate between the application of the "clover plus mass term" **(C + imu g_5)** or the case of applying **(C + imu g_5)^{-1} = (C - imu g_5)/(C^2 + mu^2)** [where C here represents the clover term]
 
-* the (template) argument `xpay` or `arg.xpay` is used to differentiate between the additive (`xpay=true`) or non-additive application of the stencil piece of the operator in question. For the actions that we employ, only the case `xpay=true` is relevant as we generally have something like `out = (1 + mass + clover + a * hopping) in`. Only for the Wilson operator does it really make sense to also implement the case `out = a * D_W x`, where `D_W` is basically the hopping matrix.
+* the (template) argument `xpay` or `arg.xpay` is used to differentiate between the additive (`xpay=true`) or non-additive application of the stencil piece of the operator in question. For the actions that we employ, only the case `xpay=true` is relevant as we generally have something like `out(cb0) = (1 + mass + clover) * in(cb0) + a * hopping * in(cb1)`. Only for the Wilson operator does it really make sense to also implement the case `out = a * D_W x`, where `D_W` is basically the hopping matrix.
+
+  - At first glance, this way of implementing things may seem strange. However, the fact that the stencil mixes site parities while the diagonal term does not should resolve the strangeness.
 
 * the `ColorSpinor` struct (`include/color_spinor.h`) is equipped with the functions `gamma(dim)` and `igamma(dim)` which apply the gamma matrices (in hardcoded UKQCD basis, s.t. g_t is diagonal) to the spinor in question (the `igamma` function applies the gamma matrix multiplied by the imaginary unit). The argument `dim` takes values `[0,1,2,3,4] <-> [x,y,z,t,g5]`.
 
