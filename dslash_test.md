@@ -1,8 +1,21 @@
-The `dslash_test` (`tests/dslash_test.cpp`) is used to benchmark the QUDA Dirac kernels and to test them against a CPU reference implementation, if the option `verify_results` is set via `--verify=true` (which is the default, see `tests/utils/command_line_params.cpp`).
+The `dslash_test` (`tests/dslash_test.cpp`) is used to benchmark the QUDA Dirac kernels and to test them against a CPU reference implementation.
 
 The benchmark is driven by the `dslashCUDA(niter)` call, which is not of interest at present.
 
 ## Structure
+
+The file-scope pointers to CPU fields are `spinor, spinorOut, spinorRef, spinorTmp` as well as `hostGauge[4], hostClover, hostCloverInv`, while CUDA field pointers `cudaSpinor, cudaSpinorOut, tmp1, tmp2` exist.
+
+The Dirac operator pointer `dirac` is also defined at file-scope and is set at the end of the `init()` function.
+
+```{c++}
+    DiracParam diracParam;
+    setDiracParam(diracParam, &inv_param, pc); 
+
+    diracParam.tmp1 = tmp1;
+    diracParam.tmp2 = tmp2;
+    dirac = Dirac::create(diracParam);
+```
 
 The tests in QUDA are implemented via [GoogleTest](https://github.com/google/googletest/tree/master/docs), where the `gTest` listener is restricted to `comm_rank() == 0`.
 
