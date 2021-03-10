@@ -1,5 +1,9 @@
 Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twisted-clover
 
+## some overall conventions
+
+* it seems that in QUDA the convention, the variables `a` and `b` have the following definitions `a = 2 * kappa * mu`, `b = -2 * kappa * epsilon`
+
 ## per-index kernel
 
 * `include/kernels/dslash_ndeg_twisted_clover[_preconditioned].cuh` the per-idx kernel itself and its argument struct
