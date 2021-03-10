@@ -2,7 +2,7 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
 ## some overall conventions
 
-* it seems that in QUDA the convention, the variables `a` and `b` have the following definitions `a = 2 * kappa * mu`, `b = -2 * kappa * epsilon`
+* it seems that in QUDA, the variables `a` and `b` are often used with the following definitions: `a = 2 * kappa * mu`, `b = -2 * kappa * epsilon`
 
 ## per-index kernel
 
