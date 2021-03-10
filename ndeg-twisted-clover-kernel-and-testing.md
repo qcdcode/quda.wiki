@@ -2,6 +2,8 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
 ## some overall conventions
 
+* `arg.kernel_type` differentiates between the "interior" kernel (a kernel which updates all local sites to the extent possible -> `INTERIOR_KERNEL`) and  the "exterior" kernels which require halo sites to have been communicated (`EXTERIOR_KERNEL_[X,Y,Z,T,ALL]`)
+
 * it seems that in QUDA, the variables `a` and `b` are often used with the following definitions: `a = 2 * kappa * mu`, `b = -2 * kappa * epsilon`
 
 * for usage in the even-odd-preconditioned operator, the enum values `QUDA_TWIST_GAMMA5_DIRECT` and `QUDA_TWIST_GAMMA5_INVERSE` are used to differentiate between the application of the "clover plus mass term" **(C + imu g_5)** or the case of applying **(C + imu g_5)^{-1} = (C - imu g_5)/(C^2 + mu^2)** [where C here represents the clover term]
