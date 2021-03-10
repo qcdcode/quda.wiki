@@ -49,7 +49,7 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
   - the source file `dslash_ndeg_twisted_clover.cu` is added to the CMake variable `QUDA_OBS`
 
   - CMake variable `QUDA_DIRAC_NDEG_TWISTED_CLOVER` controls whether individual kernel functions are compiled and linked into the library (this is a courtesy to those not using certain operators, as compile times can be very long)
-    * `target_compile_definitions(quda PUBLIC GPU_NDEG_TWISTED_CLOVER_DIRAC)`
+    * `target_compile_definitions(quda PUBLIC GPU_NDEG_TWISTED_CLOVER_DIRAC)` sets the preprocessor macro `GPU_NDEG_TWISTED_CLOVER_DIRAC` which enables actual compilation of the kernels
 
 ## tests
 
