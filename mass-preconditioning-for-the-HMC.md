@@ -1,0 +1,1 @@
+Observations on components required to enable mass preconditioning of the degenerate twisted-clover action in QUDA.
