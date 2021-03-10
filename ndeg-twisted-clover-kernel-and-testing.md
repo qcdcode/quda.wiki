@@ -6,6 +6,8 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
 * for usage in the even-odd-preconditioned operator, the enum values `QUDA_TWIST_GAMMA5_DIRECT` and `QUDA_TWIST_GAMMA5_INVERSE` are used to differentiate between the application of the "clover plus mass term" **(C + imu g_5)** or the case of applying **(C + imu g_5)^{-1} = (C - imu g_5)/(C^2 + mu^2)** [where C here represents the clover term]
 
+* the (template) argument `xpay` or `arg.xpay` is used to differentiate between the additive (`xpay=true`) or non-additive application of the stencil piece of the operator in question. For the actions that we employ, only the case `xpay=true` is relevant as we generally have something like `1 + mass + clover + hopping`. Only for the Wilson operator does it really make sense to also implement the case `out = a * D_W x`, where `D_W` is basically the hopping matrix.
+
 ## per-index kernel
 
 * `include/kernels/dslash_ndeg_twisted_clover[_preconditioned].cuh` the per-idx kernel itself and its argument struct
