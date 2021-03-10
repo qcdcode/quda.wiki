@@ -6,7 +6,7 @@ The benchmark is driven by the `dslashCUDA(niter)` call, which is not of interes
 
 The file-scope pointers to CPU fields are `spinor, spinorOut, spinorRef, spinorTmp` as well as `hostGauge[4], hostClover, hostCloverInv`, while CUDA field pointers `cudaSpinor, cudaSpinorOut, tmp1, tmp2` exist.
 
-The Dirac operator pointer `dirac` is also defined at file-scope and is set at the end of the `init()` function.
+The Dirac operator pointer `dirac` is also defined at file-scope and is set at the end of the `init()` function based on the parameters set via command line arguments.
 
 ```{c++}
     DiracParam diracParam;
