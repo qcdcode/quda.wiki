@@ -17,11 +17,11 @@ The Dirac operator pointer `dirac` is also defined at file-scope and is set at t
     dirac = Dirac::create(diracParam);
 ```
 
-The tests in QUDA are implemented via [GoogleTest](https://github.com/google/googletest/tree/master/docs), where the `gTest` listener is restricted to `comm_rank() == 0`.
+## Test verification
 
-The actual correctness tests are performed at the bottom of the `main()` function over the test sets that have been defined via command line arguments, which are parsed in the `app->parse()` call near the top of the `main()` function.
+The (unit) tests in QUDA are implemented via [GoogleTest](https://github.com/google/googletest/tree/master/docs), where the `gTest` listener is restricted to `comm_rank() == 0`.
 
-The actual set of tests is set up in the `init()` function, also in `tests/dslash_test.cpp`.
+The actual correctness test is performed at the bottom of the `main()` function. The verification is only triggered if the command-line-argument `--verify=true` is set (which sets the parameter `verify_results`) and this test verification is wrapped by the usual GoogleTest macro `TEST(dslash, verify)`.
 
 
 
