@@ -12,6 +12,8 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
   - `nDegTwistedClover` extends `dslash_default` an implements the per-site functor via `operator()`, which takes the arguments `int idx`, `int flavor` and `int parity`
 
+  - **note the subtle differences in case above** `NdegTwistedClover` vs. `nDegTwistedClover`
+
 ## functor
 
 * `lib/dslash_ndeg_twisted_clover[_preconditioned].cu` the functor with the instantiator in the `apply()` function
