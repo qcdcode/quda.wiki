@@ -55,7 +55,7 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
 QUDA's Dirac operators are created by the member function `Dirac::create(const DiracParam &param)` defined in `lib/dirac.cpp`.
 The logic determining which `DiracParam` are valid is enforced here.
-In particular, at present it is not possible to create a `DiracTwistedClover` operator for more than two flavours.
+In particular, at present it is not possible to create a `DiracTwistedClover` operator for more than a single flavour, such that the combination `QUDA_TWIST_NONDEG_DOUBLET` and `QUDA_TWISTED_CLOVER_DIRAC` is disallowed.
 
 ## tests
 
