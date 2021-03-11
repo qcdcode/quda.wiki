@@ -40,6 +40,27 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
   - the `ApplyNdegTwistedClover` free function finally is the interface without any template arguments to apply the operator
 
+## the abstract Dirac operator and its children
+
+The abstract `Dirac` operator base class that is actually instantiated in client code is defined in `include/dirac_quda.h`. The various types of Dirac operators inherit from this base class and add further virtual member functions.
+
+For example, the twisted mass Dirac operator (**singlet and both types of doublets**) is `DiracTwistedMass` for the non-even-odd-version and `DiracTwistedMassPC`.
+
+The function(s) actually applying the operator are `Dslash`, `DslashXpay` (like in Chroma) and `twistedApply`. It is only at this stage that the choice between one or two flavours is made:
+
+```
+ 50     if (in.TwistFlavor() == QUDA_TWIST_SINGLET) {
+ 51       // this would really just be a Wilson dslash (not actually instantiated at present)
+ 52       ApplyTwistedMass(out, in, *gauge, 0.0, 2 * mu * kappa, in, parity, dagger, commDim, profile);
+ 53       flops += 1392ll * in.Volume();
+ 54     } else {
+ 55       // this would really just be a 2-way vectorized Wilson dslash (not actually instantiated at present)
+ 56       ApplyNdegTwistedMass(                                                                                                            
+ 57           out, in, *gauge, 0.0, 2 * mu * kappa, -2 * kappa * epsilon, in, parity, dagger, commDim, profile);
+ 58       flops += (1440ll) * in.Volume();
+ 59     }
+```
+
 ## build system
 
 * `CMakeLists.txt` -> `QUDA_DIRAC_NDEG_TWISTED_CLOVER` CMake variable to enable the dslash
