@@ -61,6 +61,24 @@ The function(s) actually applying the operator are `Dslash`, `DslashXpay` (like 
  59     }
 ```
 
+The same kind of structure is thus required also for:
+
+```
+ 70   void DiracTwistedClover::DslashXpay(ColorSpinorField &out, const ColorSpinorField &in, QudaParity parity,
+ 71                                       const ColorSpinorField &x, const double &k) const
+ 72   {
+ 73 
+ 74     if (in.TwistFlavor() == QUDA_TWIST_SINGLET) {
+ 75       // k * D * in + (1 + i*2*mu*kappa*gamma_5) *x
+ 76       ApplyTwistedClover(out, in, *gauge, *clover, k, 2 * mu * kappa, x, parity, dagger, commDim, profile);
+ 77       flops += (1320ll + 552ll) * in.Volume();
+ 78 
+ 79     } else {
+ 80       errorQuda("Non-degenerate operator is not implemented");
+ 81     }
+ 82   }
+```
+
 ## build system
 
 * `CMakeLists.txt` -> `QUDA_DIRAC_NDEG_TWISTED_CLOVER` CMake variable to enable the dslash
