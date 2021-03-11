@@ -51,6 +51,12 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
   - CMake variable `QUDA_DIRAC_NDEG_TWISTED_CLOVER` controls whether individual kernel functions are compiled and linked into the library (this is a courtesy to those not using certain operators, as compile times can be very long)
     * `target_compile_definitions(quda PUBLIC GPU_NDEG_TWISTED_CLOVER_DIRAC)` sets the preprocessor macro `GPU_NDEG_TWISTED_CLOVER_DIRAC` which enables actual compilation of the kernels
 
+## the operator factory
+
+QUDA's Dirac operators are created by the member function `Dirac::create(const DiracParam &param)` defined in `lib/dirac.cpp`.
+The logic determining which `DiracParam` are valid is enforced here.
+In particular, at present it is not possible to create a `DiracTwistedClover` operator for more than two flavours.
+
 ## tests
 
 * `tests/utils/command_line_params.cpp` -> `dslash_type_map` enable testing of ndeg twisted clover (note interaction with `twist_flavor_type_map` -> ndeg-twisted-clover likely `QUDA_TWISTED_CLOVER_DSLASH & QUDA_TWIST_NONDEG_DOUBLET`
