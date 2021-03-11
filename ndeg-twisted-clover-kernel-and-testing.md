@@ -79,6 +79,12 @@ The same kind of structure is thus required also for (see `lib/dirac_twisted_clo
  82   }
 ```
 
+## the operator factory
+
+QUDA's Dirac operators are created by the member function `Dirac::create(const DiracParam &param)` defined in `lib/dirac.cpp`.
+The logic determining which `DiracParam` are valid is enforced here.
+In particular, at present it is not possible to create a `DiracTwistedClover` operator for more than a single flavour, such that the combination `QUDA_TWIST_NONDEG_DOUBLET` and `QUDA_TWISTED_CLOVER_DIRAC` is disallowed.
+
 ## build system
 
 * `CMakeLists.txt` -> `QUDA_DIRAC_NDEG_TWISTED_CLOVER` CMake variable to enable the dslash
@@ -88,13 +94,7 @@ The same kind of structure is thus required also for (see `lib/dirac_twisted_clo
   - the source file `dslash_ndeg_twisted_clover.cu` is added to the CMake variable `QUDA_OBS`
 
   - CMake variable `QUDA_DIRAC_NDEG_TWISTED_CLOVER` controls whether individual kernel functions are compiled and linked into the library (this is a courtesy to those not using certain operators, as compile times can be very long)
-    * `target_compile_definitions(quda PUBLIC GPU_NDEG_TWISTED_CLOVER_DIRAC)` sets the preprocessor macro `GPU_NDEG_TWISTED_CLOVER_DIRAC` which enables actual compilation of the kernels
-
-## the operator factory
-
-QUDA's Dirac operators are created by the member function `Dirac::create(const DiracParam &param)` defined in `lib/dirac.cpp`.
-The logic determining which `DiracParam` are valid is enforced here.
-In particular, at present it is not possible to create a `DiracTwistedClover` operator for more than a single flavour, such that the combination `QUDA_TWIST_NONDEG_DOUBLET` and `QUDA_TWISTED_CLOVER_DIRAC` is disallowed.
+    * `target_compile_definitions(quda PUBLIC GPU_NDEG_TWISTED_CLOVER_DIRAC)` sets the preprocessor macro `GPU_NDEG_TWISTED_CLOVER_DIRAC` which enables actual compilation of the kernel.
 
 ## tests
 
