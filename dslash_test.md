@@ -35,6 +35,51 @@ TEST(dslash, verify) {
 }
 ```
 
+## runtime parameters
+
+The type of `dslash_test` is stored in the variable `dtest_type`, which is set as a command line argument at the top of the `main()`-function of `dslasht_test.cpp`.
+
+```
+ 970   // command line options
+ 971   auto app = make_app();
+ 972   app->add_option("--test", dtest_type, "Test method")->transform(CLI::CheckedTransformer(dtest_type_map));                           
+ 973   add_eofa_option_group(app);
+```
+
+whereas the possible values are enumerated at the top of the file
+
+```
+  43 dslash_test_type dtest_type = dslash_test_type::Dslash;
+  44 CLI::TransformPairs<dslash_test_type> dtest_type_map {{"Dslash", dslash_test_type::Dslash},
+  45                                                       {"MatPC", dslash_test_type::MatPC},
+  46                                                       {"Mat", dslash_test_type::Mat},
+  47                                                       {"MatPCDagMatPC", dslash_test_type::MatPCDagMatPC},
+  48                                                       {"MatPCDagMatPCLocal", dslash_test_type::MatPCDagMatPCLocal},
+  49                                                       {"MatDagMat", dslash_test_type::MatDagMat},
+  50                                                       {"M5", dslash_test_type::M5},
+  51                                                       {"M5inv", dslash_test_type::M5inv},
+  52                                                       {"Dslash4pre", dslash_test_type::Dslash4pre}};
+```
+
+To test `NdegTwistedClover`, for example, we would launch the test via
+
+```
+mpirun -np ${np} ${exe} \
+  --gridsize 1 1 1 2 \ 
+  --dslash-type 'twisted-clover' \
+  --flavor 'nondeg-doublet' \
+  --mu 0.02 \
+  --clover-coeff 1.0 \
+  --epsilon 0.01 \
+  --test 'Mat'                                                                                                                             
+```
+
+which currently fails:
+
+```
+ERROR: Cannot create DiracTwistedClover operator for 2 flavors
+```
+
 
 
 
