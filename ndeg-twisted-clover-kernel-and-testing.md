@@ -46,7 +46,7 @@ The abstract `Dirac` operator base class that is actually instantiated in client
 
 For example, the twisted mass Dirac operator (**singlet and both types of doublets**) is `DiracTwistedMass` for the non-even-odd-version and `DiracTwistedMassPC`.
 
-The function(s) actually applying the operator are `Dslash`, `DslashXpay` (like in Chroma) and `twistedApply`. It is only at this stage that the choice between one or two flavours is made:
+The function(s) actually applying the operator are `Dslash`, `DslashXpay` (like in Chroma) and `twistedApply`. It is only at this stage that the choice between one or two flavours is made (see `lib/dirac_twisted_mass.cpp`):
 
 ```
  50     if (in.TwistFlavor() == QUDA_TWIST_SINGLET) {
@@ -61,7 +61,7 @@ The function(s) actually applying the operator are `Dslash`, `DslashXpay` (like 
  59     }
 ```
 
-The same kind of structure is thus required also for:
+The same kind of structure is thus required also for (see `lib/dirac_twisted_clover.cpp`):
 
 ```
  70   void DiracTwistedClover::DslashXpay(ColorSpinorField &out, const ColorSpinorField &in, QudaParity parity,
