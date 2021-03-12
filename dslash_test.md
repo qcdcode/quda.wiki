@@ -91,17 +91,33 @@ The order of indices of the CPU `ColorSpinorField`s used in the test is set by t
 
 The gamma basis is set to the chiral `QUDA_DEGRAND_ROSSI_GAMMA_BASIS` for the purpose of the test by default (even though a different basis is or may be used in the GPU implementation of the operators).
 
-## `spinorTmp` index order
+## `spinorTmp` index order and size
 
-As indicated above, the order of indices of the CPU fields used in the test is set by the `siteOrder` and `fieldOrder` properties.
+As indicated above, the order of indices of the CPU fields used in the test is set by the `siteOrder` and `fieldOrder` properties. The volume of a two-flavour `ColorSpinorField` is twice the length of a corresponding single-flavour field and the number of dimensions is set to `4+1`, see `include/color_spinor_field.h`.
+
+For the full reference operator, `tm_ndeg_mat`, this means that we have the following ordering between even/odd sites and flavours:
+
+```
+void tm_ndeg_mat(void *out, void **gauge, void *in, double kappa, double mu, double epsilon, 
+                 int daggerBit, QudaPrecision precision, QudaGaugeParam &gauge_param) 
+{
+  //V-4d volume and Vh=V/2, see tests/utils/host_utils.cpp -> setDims()
+  void *inEven1  = in; 
+  void *inEven2  = (char *) inEven1 + precision * Vh * spinor_site_size;
+
+  void *inOdd1 = (char *)inEven2 + precision * Vh * spinor_site_size;
+  void *inOdd2 = (char*)inOdd1 + precision * Vh * spinor_site_size;
+
+  void *outEven1 = out;
+  void *outEven2 = (char *)outEven1 + precision * Vh * spinor_site_size;
+
+  void *outOdd1 = (char*)outEven2 + precision * Vh * spinor_site_size;
+  void *outOdd2 = (char *)outOdd1 + precision * Vh * spinor_site_size;
+[...]
+```
+
+such that the flavours are consecutive in memory and the even and oddness runs more slowly.
 
 ## various global variables
 
 A number of global variables, defined in `tests/utils/host_utils.cpp` are used throughout the files in `tests/host_reference/`, these include for example `Vh`, set in the function `setDims()` and called at the top of the `init()` function of  `dslash_test.cpp`.
-
-
-
-
-
-
-
