@@ -118,6 +118,20 @@ void tm_ndeg_mat(void *out, void **gauge, void *in, double kappa, double mu, dou
 
 such that the flavours are consecutive in memory and the even and oddness runs more slowly.
 
+For the eo-precon operator, we have the following signature (now) and input / output only on even sites:
+
+```
+void tm_ndeg_matpc(void *outEven, void **gauge, void *inEven, double kappa, double mu, double epsilon,                                     
+     QudaMatPCType matpc_type, int daggerBit, QudaPrecision precision, QudaGaugeParam &gauge_param) {
+
+  void * outEven1 = outEven;
+  void * outEven2 = (char*)outEven1 + Vh * spinor_site_size * precision;
+
+  void * inEven1 = inEven;
+  void * inEven2 = (char*)inEven1 + Vh * spinor_site_size * precision;
+[...]
+```
+
 ## various global variables
 
 A number of global variables, defined in `tests/utils/host_utils.cpp` are used throughout the files in `tests/host_reference/`, these include for example `Vh`, set in the function `setDims()` and called at the top of the `init()` function of  `dslash_test.cpp`.
