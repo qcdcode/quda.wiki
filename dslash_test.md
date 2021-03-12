@@ -80,8 +80,14 @@ which currently fails:
 ERROR: Cannot create DiracTwistedClover operator for 2 flavors
 ```
 
+## how `ColorSpinorParam` sets the structure of the spinor field
 
+In the `init()` function of `dslash_test.cpp`, the parameters `ColorSpinorParam csParam` are set according to the passed command line arguments.
+In particular, when `inv_param.twist_flavor != QUDA_TWIST_SINGLET`, a 5D spinor is used (with the number of flavors stored in `inv_param.Ls`.
 
+In `dslash_test` (as in other tests), the default set of parameters is set via the call `setInvertParam(inv_param)` at the top of the `init()` function. `setInvertParam()` itself is defined in `tests/utils/set_params.cpp` together with other parameter setting functions.
+
+The order of indices is determined by what is set in `inv_param.dirac_order`, while the gamma basis is set to the chiral `QUDA_DEGRAND_ROSSI_GAMMA_BASIS` for the purpose of the test by default (even though a different basis is or may be used in the GPU implementation of the operators).
 
 
 
