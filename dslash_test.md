@@ -87,7 +87,17 @@ In particular, when `inv_param.twist_flavor != QUDA_TWIST_SINGLET`, a 5D spinor 
 
 In `dslash_test` (as in other tests), the default set of parameters is set via the call `setInvertParam(inv_param)` at the top of the `init()` function. `setInvertParam()` itself is defined in `tests/utils/set_params.cpp` together with other parameter setting functions.
 
-The order of indices is determined by what is set in `inv_param.dirac_order`, while the gamma basis is set to the chiral `QUDA_DEGRAND_ROSSI_GAMMA_BASIS` for the purpose of the test by default (even though a different basis is or may be used in the GPU implementation of the operators).
+The order of indices is determined by what is set in `inv_param.dirac_order` and set to `QUDA_INTERNAL_DIRAC_ORDER` by default. When this mode is used, then the `setPrecision()` function of `ColorSpinorField` is also called with `force_native = true` which then finally decides on the internal vectorisation, setting `QUDA_FLOAT[2,4,8]_FIELD_ORDER` depending on the floating-point precision and the number of spin degrees of freedom.
+
+For the purpose of the tests, as only `double` and `float` precision are supported, the internal ordering will be `QUDA_FLOAT2_FIELD_ORDER` for `double` precision and `QUDA_FLOAT4_FIELD_ORDER` for `float` precision.
+
+While the gamma basis is set to the chiral `QUDA_DEGRAND_ROSSI_GAMMA_BASIS` for the purpose of the test by default (even though a different basis is or may be used in the GPU implementation of the operators).
+
+## `spinorTmp` index order
+
+As indicated above, the order of indices is set by the `dirac_order` property
+
+
 
 
 
