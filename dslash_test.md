@@ -243,11 +243,12 @@ and the loop over the volume itself happen deep within the call to `dslash::Dsla
  86   };
 ```
 
-At this stage we can note that the actual kernel call proceeds via the `PROFILE` macro:
+The call graph now becomes extremely complicated because of the auto-tuner, but in the end it boils down to `DslashPolicyTune::apply()` being called which instantiates the actual Dslash and calls the actual operator:
 
 ```
- 376       PROFILE(if (dslash_interior_compute) dslash.apply(device::get_default_stream()), profile, QUDA_PROFILE_DSLASH_KERNEL);          
- 377       if (aux_worker) aux_worker->apply(device::get_default_stream());
+1935      DslashPolicyImp<Dslash> *dslashImp = DslashFactory<Dslash>::create(static_cast<QudaDslashPolicy>(tp.aux.x));
+1936      (*dslashImp)(dslash, in, volume, ghostFace, profile);
+1937      delete dslashImp;
 ```
 
 In `NdegTwistedCloverApply`, also the argument pack is instantiated (defined in `include/kernels/dslash_ndeg_twisted_clover.cuh`
