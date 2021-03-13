@@ -45,6 +45,23 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
   - the `ApplyNdegTwistedClover` free function finally is the interface without any template arguments to apply the operator
 
+ * The volume loop is carried out deep inside `dslash::DslashPolicyTune` which performs the auto-tuning and then calls the tuned kernel.
+
+  - The volume that is iterated over is determined from the input `ColorSpinorField` via `volumeCB()` for single-flavour operators, but via `getDslashConstant().volume_4d_cb` for the two-flavour operator (as well as the 4D piece of the DWF operator). This is because the two-flavour operator abuses the fifth dimension to accommodate the flavour dof, but `VolumeCB()` is twice the four-dimensional volume. Similarly, the pointers returned by `GhostFaceCB()` and the one stored in `getDslashConstant().ghostFaceCB` differ:
+
+```
+in.VolumeCB(): 331776, in.getDslashConstant().volume_4d_cb: 165888
+in.GhostFaceCB(): 0x561f275abc70, in.getDslashConstant().ghostFaceCB: 0x561f275abfa0
+in.VolumeCB(): 331776, in.getDslashConstant().volume_4d_cb: 165888
+in.GhostFaceCB(): 0x55f105756540, in.getDslashConstant().ghostFaceCB: 0x55f105756870
+in.VolumeCB(): 331776, in.getDslashConstant().volume_4d_cb: 165888
+in.GhostFaceCB(): 0x55f105756540, in.getDslashConstant().ghostFaceCB: 0x55f105756870
+in.VolumeCB(): 331776, in.getDslashConstant().volume_4d_cb: 165888
+in.GhostFaceCB(): 0x561f275abc70, in.getDslashConstant().ghostFaceCB: 0x561f275abfa0
+```
+
+Using what is returned by `getDslashConstant()` makes the two-flavour operator run through the test.
+
 ## the abstract Dirac operator and its children
 
 The abstract `Dirac` operator base class that is actually instantiated in client code is defined in `include/dirac_quda.h`. The various types of Dirac operators inherit from this base class and add further virtual member functions.
