@@ -221,7 +221,7 @@ It it here that the volume loop is instantiated:
  98   }
 ```
 
-which in turn relies on 
+and the loop over the volume itself happens (AFAICT) in `dslash::DslashPolicyTune`:
 
 ```
  70   template <typename Float, int nColor, QudaReconstructType recon> struct NdegTwistedCloverApply {
