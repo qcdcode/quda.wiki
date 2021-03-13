@@ -221,7 +221,7 @@ It it here that the volume loop is instantiated:
  98   }
 ```
 
-and the loop over the volume itself happens (AFAICT) in `dslash::DslashPolicyTune`:
+and the loop over the volume itself happen deep within the call to `dslash::DslashPolicyTune`, which itself manages the auto-tuning process for communication policies and kernel tunables:
 
 ```
  70   template <typename Float, int nColor, QudaReconstructType recon> struct NdegTwistedCloverApply {
