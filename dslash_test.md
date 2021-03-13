@@ -74,12 +74,6 @@ mpirun -np ${np} ${exe} \
   --test 'Mat'                                                                                                                             
 ```
 
-which currently fails:
-
-```
-ERROR: Cannot create DiracTwistedClover operator for 2 flavors
-```
-
 ## how `ColorSpinorParam` sets the structure of the spinor field
 
 In the `init()` function of `dslash_test.cpp`, the parameters `ColorSpinorParam csParam` are set according to the passed command line arguments.
