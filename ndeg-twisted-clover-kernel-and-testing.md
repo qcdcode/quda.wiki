@@ -8,7 +8,11 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
 * for usage in the even-odd-preconditioned operator, the enum values `QUDA_TWIST_GAMMA5_DIRECT` and `QUDA_TWIST_GAMMA5_INVERSE` of type `QudaTwistGamma5Type` are passed via the `twist` function argument to differentiate between the application of the "clover plus mass term" **(1 + C + imu g_5)** and the case of applying **(1 + C + imu g_5)^{-1} = (1 + C - imu g_5)/((1 + C)^2 + mu^2)** [where C here represents the clover term]. In the non-clover operator, the same parameter sets the normalisation coming via (M_ee)^{-1}.
 
-* the (template) argument `xpay` or `arg.xpay` is used to differentiate between the additive (`xpay=true`) or non-additive application of the stencil piece of the operator in question. For the actions that we employ, only the case `xpay=true` is relevant as we generally have something like `out(cb0) = (1 + mass + clover) * in(cb0) + a * hopping * in(cb1)`. Only for the Wilson operator does it really make sense to also implement the case `out = a * D_W x`, where `D_W` is basically the hopping matrix.
+* the (template) argument `xpay` or `arg.xpay` is used to differentiate between the additive (`xpay=true`) or non-additive application of the stencil piece of the operator in question. This is particularly important for the preconditioned operator, where the same function is used to apply (M_{ee})^{-1} D_{oe} (`xpay=false`) and the full operator (`xpay = true`).
+
+For the actions that we employ, for the non-preconditioned operator, only the case `xpay=true` is relevant as we generally have something like `out(cb0) = (1 + mass + clover) * in(cb0) + a * hopping * in(cb1)`. Only for the Wilson operator does it really make sense to also implement the case `out = a * D_W x`, where `D_W` is basically the hopping matrix.
+
+For the preconditioned operator the situation is more sublte as described above.
 
   - At first glance, this way of implementing things may seem strange. However, the fact that the stencil mixes site parities while the diagonal term does not should resolve the strangeness.
 
