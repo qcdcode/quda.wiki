@@ -221,7 +221,7 @@ It it here that the volume loop is instantiated:
  98   }
 ```
 
-and the loop over the volume itself happen deep within the call to `dslash::DslashPolicyTune`, which itself manages the auto-tuning process for communication policies and kernel tunables:
+and the loop over the volume itself happen deep within the call to `dslash::DslashPolicyTune` (of `lib/dslash_policy.cuh`), which itself manages the auto-tuning process for communication policies and kernel tuning parameters:
 
 ```
  70   template <typename Float, int nColor, QudaReconstructType recon> struct NdegTwistedCloverApply {
@@ -243,7 +243,14 @@ and the loop over the volume itself happen deep within the call to `dslash::Dsla
  86   };
 ```
 
-to instantiate the argument pack (defined in `include/kernels/dslash_ndeg_twisted_clover.cuh`
+At this stage we can note that the actual kernel call proceeds via the `PROFILE` macro:
+
+```
+ 376       PROFILE(if (dslash_interior_compute) dslash.apply(device::get_default_stream()), profile, QUDA_PROFILE_DSLASH_KERNEL);          
+ 377       if (aux_worker) aux_worker->apply(device::get_default_stream());
+```
+
+In `NdegTwistedCloverApply`, also the argument pack is instantiated (defined in `include/kernels/dslash_ndeg_twisted_clover.cuh`
 
 ```
   9   template <typename Float, int nColor, int nDim, QudaReconstructType reconstruct_>
