@@ -6,7 +6,7 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 
 * throughout QUDA, the function arguments `a`, `b`, and `c` are often used to pass `-kappa`, `2 * kappa * mu` and `-2 * kappa * epsilon`.
 
-* when twisted plus clover is used, all of the parameters `b` and `c` if applied in the chiral basis need a factor `1/2`! (it would actually be also needed for `a`, but this cannot happen)
+* when twisted plus clover is used, the parameters `b` and `c` if applied in the chiral basis need a factor `1/2`! (it would actually be also needed for `a`, but this cannot happen)
 
 * for usage in the even-odd-preconditioned operator, the enum values `QUDA_TWIST_GAMMA5_DIRECT` and `QUDA_TWIST_GAMMA5_INVERSE` of type `QudaTwistGamma5Type` are passed via the `twist` function argument to differentiate between the application of the "clover plus mass term" **(1 + C + imu g_5)** and the case of applying **(1 + C + imu g_5)^{-1} = (1 + C - imu g_5)/((1 + C)^2 + mu^2)** [where C here represents the clover term]. In the non-clover operator, the same parameter sets the normalisation coming via (M_ee)^{-1}.
 
