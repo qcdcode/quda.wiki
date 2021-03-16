@@ -35,6 +35,8 @@ TEST(dslash, verify) {
 }
 ```
 
+Here, `spinorRef` is the output of the `host_reference` implementation while `spinorOut` is a CPU copy of the output of the GPU operator.
+
 ## runtime parameters
 
 The type of `dslash_test` is stored in the variable `dtest_type`, which is set as a command line argument at the top of the `main()`-function of `dslasht_test.cpp`.
