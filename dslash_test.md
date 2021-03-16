@@ -35,7 +35,16 @@ TEST(dslash, verify) {
 }
 ```
 
-Here, `spinorRef` is the output of the `host_reference` implementation while `spinorOut` is a CPU copy of the output of the GPU operator.
+Here, `spinorRef` is the output of the `host_reference` implementation while `spinorOut` is a CPU copy of the output of the GPU operator, the transfer of which is triggered in the process of the kernel benchmark:
+
+```
+ 965     printfQuda("Executing %d kernel loops...\n", niter);
+ 966     if (!transfer) dirac->Flops();
+ 967     DslashTime dslash_time = dslashCUDA(niter);
+ 968     printfQuda("done.\n\n");
+ 969 
+ 970     if (!transfer) *spinorOut = *cudaSpinorOut;                                                                                       
+```
 
 ## runtime parameters
 
