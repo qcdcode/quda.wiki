@@ -103,6 +103,18 @@ The same kind of structure is thus required also for (see `lib/dirac_twisted_clo
  82   }
 ```
 
+### member functions that need to be generalised or made to dispatch the Ndeg version
+
+* `DiracTwistedClover::TwistClover`
+
+  - this is apparently not used
+
+  - however, the corresponding `TwistClover` and `ApplyTwistClover` of `lib/dslash_quda.cu` as well as the kernel  `TwistCloverApply` of `include/kernels/dslash_misc.cuh` are used
+
+* `DiracTwistedCloverPC::TwistCloverInv`
+
+  - this function is used to apply the inverse of `(C + i gamma_5 mu)` in the preconditioned operator and one might want to generalise this to the two-flavour case 
+
 ## the operator factory
 
 QUDA's Dirac operators are created by the member function `Dirac::create(const DiracParam &param)` defined in `lib/dirac.cpp`.
