@@ -13,6 +13,8 @@ Development takes place in https://github.com/qcdcode/quda/tree/feature/ndeg-twi
 * the (template) argument `xpay` or `arg.xpay` is used to differentiate between the additive (`xpay=true`) or non-additive application of the stencil piece of the operator in question. 
   - This is particularly important for the preconditioned operator, where the same function is used to apply `\chi = (M_{ee})^{-1} D_{eo} \psi` (`xpay=false`) and the subsequent `\phi = \psi + D_{oe} \chi` (`xpay = true`).
 
+  - `parity` decides between `(M_{ee})^{-1} D_{eo}` and `(M_{oo})^{-1} D_{oe}`
+
   - For the actions that we employ, for the non-preconditioned operator, only the case `xpay=true` is relevant as we generally have something like `out(cb0) = (1 + mass + clover) * in(cb0) + a * hopping * in(cb1)`. 
 
   - Only for the Wilson operator does it really make sense to also implement the case `out = a * D_W x` for the full operator.
