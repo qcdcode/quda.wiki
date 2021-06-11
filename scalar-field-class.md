@@ -11,6 +11,10 @@
 
 * might be sufficient to base it on `MatrixField`?
 
+* diagonal part of BSM Dirac operator requires scalar field both at the site itself `F(x)` and in the combination `\sum_\mu F(x+mu)+F(x-mu)`
+
+* off-diagonal part of the BSM Dirac operator requires scalar field in the combinations `F(x+mu)+F(x)` and `F(x-mu)+F(x)`
+
 # Initial Research
 
 * QUDA supports multiple gauge fields for a Dirac operator, in particular, for use by the staggered Dirac Operator, both `fatGauge` and `longGauge` are members of the abstract `DiracParam` 
