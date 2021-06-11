@@ -21,4 +21,6 @@
 
 * in the Dirac operator, we can rely on the arithmetic operators defined for `color_spinor.h` and have the scalar field as an additional complex number which multiplies the the `link * spinor` summands.
 
-* the off-diagonal part of the operator can be based on the covariant Laplace operator which is available in QUDA, where one would "simply" add the scalar field multiplications in the relevant spots, splitting the operator into `NdegTwistedClover` and `Scalar+Laplace` also organically accommodates the usage of two different gauge fields in these parts of the operator. **However, this means that the input spinor is read twice...** -> not optimal as a solution...
+* the off-diagonal part of the operator can be based on the covariant Laplace operator which is available in QUDA, where one would "simply" add the scalar field multiplications in the relevant spots, splitting the operator into `NdegTwistedClover` and `Scalar+Laplace` also organically accommodates the usage of two different gauge fields in these parts of the operator. 
+  - **However, this means that the input spinor is read twice...** -> not optimal as a solution...
+  - **At the same time, the Wilson and Laplace parts are different: one allows for projection, the other does not!**
