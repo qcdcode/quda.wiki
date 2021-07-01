@@ -38,7 +38,7 @@ We loop over the dimensions:
       {                           // Forward gather - compute fwd offset for vector fetch
 ```
 
-and first do the forward gather. When in the halo we're either at a boundary (but the dimension is fully contained within the process) or we have to access the ghost zone. If we're in the ghost, we compute the relevant index via `ghostFaceIndex` (of which the first template param is the direction (forward - 1, backward - 0) and then extract a HalfVector from the ghost, reconstruct this and multiply with the relevant gauge link.
+and first do the forward gather. When in the halo we're either at a boundary (but the dimension is fully contained within the process) or we have to access the ghost zone. If we're in the ghost, we compute the relevant index via `ghostFaceIndex` (of which the first template param is the direction (forward - 1, backward - 0) and then extract a HalfVector from the ghost, multiply it with the relevant gauge link and then reconstruct.
  
 ```
         const int fwd_idx = getNeighborIndexCB(coord, d, +1, arg.dc);
