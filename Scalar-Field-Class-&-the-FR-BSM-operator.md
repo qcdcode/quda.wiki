@@ -104,3 +104,11 @@ For the backward gather, instead, we have to fetch both the gauge link and the s
       }
     } // nDim
 ```
+
+## QUDA's treatment of fixed-point types
+
+Fixed-point types are dealt with in the `copy` functions of `include/convert.h`. Unfortunately, however, the assumption that the fields are always in the range [-1,+1] which is made there does not hold in general. As a result, the conversion routines are supplemented by special scaling factors which are either computed or stored in the `norm` field.
+
+For computing the scaling factor of a static field (from the PoV of the Dirac operator), I guess it is "sufficient" to compute the maximum absolute component and then to use this as a scaling factor and its inverse as the inverse scaling factor.
+
+For fields which are modified by the application of the Dirac operator (i.e. spinors), I guess that it's a bit more difficult as some kind of rescaling might be necessary regularly (in some sense this is already done by the mixed solver). The details are still a bit hazy.
