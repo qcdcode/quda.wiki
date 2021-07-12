@@ -112,3 +112,10 @@ Fixed-point types are dealt with in the `copy` functions of `include/convert.h`.
 For computing the scaling factor of a static field (from the PoV of the Dirac operator), I guess it is "sufficient" to compute the maximum absolute component and then to use this as a scaling factor and its inverse as the inverse scaling factor.
 
 For fields which are modified by the application of the Dirac operator (i.e. spinors), I guess that it's a bit more difficult as some kind of rescaling might be necessary regularly (in some sense this is already done by the mixed solver). The details are still a bit hazy.
+
+## TODO
+
+ - [x] `QudaGenMatrixParam_s` (`include/quda.h`)
+ - [ ] `[new,check]QudaGenMatrixParam` (`lib/check_params.h`)
+ - [ ] `tests/gen_matrix_field_test.cpp`
+
