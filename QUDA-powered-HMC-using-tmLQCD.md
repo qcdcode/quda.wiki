@@ -2,6 +2,8 @@
 * tmLQCD-style mass precon for twisted clover implemented in https://github.com/qcdcode/quda/pull/15
 * issues with switching between solves for online measurements and for the HMC: https://github.com/etmc/tmLQCD/issues/495
 * GK branch currently does not support 3-level MG (coarse-coarse operator not ported to GK framework) hopefully soon... (2-level works fine)
+* MG setup needs to be reset about 5 times per tau=1.0 trajectory to remain performant: https://github.com/Marcogarofalo/tmLQCD/pull/13
+* `updateMultigridQuda` is somewhat of an overhead at each change of parameters
 
 | monomial | solver | works | notes |
 |----------|--------|-------|-------|
