@@ -4,6 +4,8 @@
 * GK branch currently does not support 3-level MG (coarse-coarse operator not ported to GK framework) hopefully soon... (2-level works fine)
 * MG setup needs to be reset about 5 times per tau=1.0 trajectory to remain performant: https://github.com/Marcogarofalo/tmLQCD/pull/13
 * `updateMultigridQuda` is somewhat of an overhead at each change of parameters
+* heavy quark residual (for multishift solve refinement) needs to be studied
+* CPU overheads for various actions should be mapped on various platforms to guide development
 
 | monomial | solver | works | notes |
 |----------|--------|-------|-------|
