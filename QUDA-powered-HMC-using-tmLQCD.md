@@ -12,3 +12,6 @@
 | NDRATCOR        | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | NDCLOVERRAT     | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | NDCLOVERRATCOR  | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+
+* ND operators implemented in https://github.com/lattice/quda/pull/1121
+* tmLQCD-style mass precon for twisted clover implemented in https://github.com/qcdcode/quda/pull/15
