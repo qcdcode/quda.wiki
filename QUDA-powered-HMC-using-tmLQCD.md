@@ -1,5 +1,6 @@
 * ND operators implemented in https://github.com/lattice/quda/pull/1121
 * tmLQCD-style mass precon for twisted clover implemented in https://github.com/qcdcode/quda/pull/15
+* issues with switching between solvse for online measurements and for the HMC: https://github.com/etmc/tmLQCD/issues/495
 
 | monomial | solver | works | notes |
 |----------|--------|-------|-------|
