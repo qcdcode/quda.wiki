@@ -6,6 +6,7 @@
 * `updateMultigridQuda` is somewhat of an overhead at each change of parameters
 * heavy quark residual (for multishift solve refinement) needs to be studied
 * CPU overheads for various actions should be mapped on various platforms to guide development
+* field reordering may be an overhead, maybe worth fully porting to QUDA? https://github.com/qcdcode/quda/issues/13
 
 | monomial | solver | works | notes |
 |----------|--------|-------|-------|
