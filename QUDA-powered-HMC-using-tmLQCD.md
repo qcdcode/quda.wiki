@@ -1,5 +1,9 @@
+* ND operators implemented in https://github.com/lattice/quda/pull/1121
+* tmLQCD-style mass precon for twisted clover implemented in https://github.com/qcdcode/quda/pull/15
+
 | monomial | solver | works | notes |
 |----------|--------|-------|-------|
+| GAUGE    | /      | not yet | significant overhead on Marconi 100, Juwels Booster untested, Piz Daint should be fine |
 | DET            | double-half CG | **yes** | |
 | DET            | MG             | **yes** | MG evolution kind of expensive (but worth it anyway) |
 | CLOVERDET      | double-half CG | **yes** | full support for 'rho' mass preconditioning via https://github.com/Marcogarofalo/tmLQCD/pull/15 |
@@ -13,5 +17,3 @@
 | NDCLOVERRAT     | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | NDCLOVERRATCOR  | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 
-* ND operators implemented in https://github.com/lattice/quda/pull/1121
-* tmLQCD-style mass precon for twisted clover implemented in https://github.com/qcdcode/quda/pull/15
