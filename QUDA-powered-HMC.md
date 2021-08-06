@@ -9,4 +9,6 @@
 | RATCOR (no clover) | (mixed) multishift CG | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | RATCOR (clover) | (mixed) multishift CG    | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | NDRAT           | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| NDRATCOR        | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | NDCLOVERRAT     | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| NDCLOVERRATCOR  | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
