@@ -3,7 +3,7 @@
 
 | monomial | solver | works | notes |
 |----------|--------|-------|-------|
-| GAUGE    | /      | not yet | significant overhead on Marconi 100, Juwels Booster untested, Piz Daint should be fine |
+| GAUGE    | /      | not yet | CPU gauge derivative is a significant overhead on Marconi 100, Juwels Booster untested, Piz Daint should be fine |
 | DET            | double-half CG | **yes** | |
 | DET            | MG             | **yes** | MG evolution kind of expensive (but worth it anyway) |
 | CLOVERDET      | double-half CG | **yes** | full support for 'rho' mass preconditioning via https://github.com/Marcogarofalo/tmLQCD/pull/15 |
