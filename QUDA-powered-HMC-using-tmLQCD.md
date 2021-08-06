@@ -10,10 +10,10 @@
 | DET            | MG             | **yes** | MG evolution kind of expensive (but worth it anyway) |
 | CLOVERDET      | double-half CG | **yes** | full support for 'rho' mass preconditioning via https://github.com/Marcogarofalo/tmLQCD/pull/15 |
 | CLOVERDET      | MG             | **yes** | full support for 'rho' mass preconditining via https://github.com/Marcogarofalo/tmLQCD/pull/15, MG evolution even more expensive than for DET, but still worth it |
-| RAT (no clover) | (mixed) multishift CG | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
-| RAT (clover)    | (mixed) multishift CG | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
-| RATCOR (no clover) | (mixed) multishift CG | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
-| RATCOR (clover) | (mixed) multishift CG    | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| RAT (no clover) | (mixed) multishift CG | **yes** | this is a single-flavour monomial, mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| RAT (clover)    | (mixed) multishift CG | **yes** | this is a single-flavour monomial, mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| RATCOR (no clover) | (mixed) multishift CG | **yes** | this is a single-flavour monomial, mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| RATCOR (clover) | (mixed) multishift CG    | **yes** | this is a single-flavour monomial, mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | NDRAT           | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | NDRATCOR        | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | NDCLOVERRAT     | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
