@@ -9,6 +9,7 @@
 * field reordering may be an overhead, maybe worth fully porting to QUDA? https://github.com/qcdcode/quda/issues/13 (`TM_QUDA: time spent in reorder_spinor_eo_toQuda: 0.005082 secs` on 16c32 lattice on 6-core Zen2 Ryzen 5 3600)
 * eigenvalue monitoring via QUDA (or otherwise on the GPU) would be nice ... will be a substantial overhead in HMC runs on dense machines
 * introduction of `tm_rho` has led to build tests failing: https://github.com/lattice/quda/pull/1121
+* unclear if QUDA multi-shift solver works correctly for two-flavour operator: https://github.com/lattice/quda/blob/feature/generic_kernel/lib/inv_multi_cg_quda.cpp
 
 | monomial | solver | works | notes |
 |----------|--------|-------|-------|
