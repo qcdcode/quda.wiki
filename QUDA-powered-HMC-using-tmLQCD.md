@@ -8,8 +8,6 @@
 * CPU overheads for various actions should be mapped on various platforms to guide development
 * field reordering may be an overhead, maybe worth fully porting to QUDA? https://github.com/qcdcode/quda/issues/13 (`TM_QUDA: time spent in reorder_spinor_eo_toQuda: 0.005082 secs` on 16c32 lattice on 6-core Zen2 Ryzen 5 3600)
 * eigenvalue monitoring via QUDA (or otherwise on the GPU) would be nice ... will be a substantial overhead in HMC runs on dense machines
-* introduction of `tm_rho` has led to build tests failing: https://github.com/lattice/quda/pull/1121
-* unclear if QUDA multi-shift solver works correctly for two-flavour operator: https://github.com/lattice/quda/blob/feature/generic_kernel/lib/inv_multi_cg_quda.cpp
 
 | monomial | solver | works | notes |
 |----------|--------|-------|-------|
@@ -22,8 +20,8 @@
 | RAT (clover)    | (mixed) multishift CG | **yes** | this is a single-flavour monomial, mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | RATCOR (no clover) | (mixed) multishift CG | **yes** | this is a single-flavour monomial, mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 | RATCOR (clover) | (mixed) multishift CG    | **yes** | this is a single-flavour monomial, mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
-| NDRAT           | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
-| NDRATCOR        | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
-| NDCLOVERRAT     | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
-| NDCLOVERRATCOR  | (mixed) multishift CG | not yet | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| NDRAT           | (mixed) multishift CG | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| NDRATCOR        | (mixed) multishift CG | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| NDCLOVERRAT     | (mixed) multishift CG | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
+| NDCLOVERRATCOR  | (mixed) multishift CG | **yes** | mixed version can be fine-tuned (mixed-CG refinement of multishift-solve) |
 
