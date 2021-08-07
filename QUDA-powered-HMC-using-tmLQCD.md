@@ -4,7 +4,7 @@
 * GK branch currently does not support 3-level MG (coarse-coarse operator not ported to GK framework) hopefully soon... (2-level works fine)
 * MG setup needs to be reset about 5 times per tau=1.0 trajectory to remain performant: https://github.com/Marcogarofalo/tmLQCD/pull/13
 * `updateMultigridQuda` is somewhat of an overhead at each change of parameters
-* heavy quark residual (for multishift solve refinement) needs to be studied
+* heavy quark residual (for multishift solve refinement) needs to be studied: https://github.com/etmc/tmLQCD/issues/496
 * CPU overheads for various actions should be mapped on various platforms to guide development
 * field reordering may be an overhead, maybe worth fully porting to QUDA? https://github.com/qcdcode/quda/issues/13 (`TM_QUDA: time spent in reorder_spinor_eo_toQuda: 0.005082 secs` on 16c32 lattice on 6-core Zen2 Ryzen 5 3600)
 * eigenvalue monitoring via QUDA (or otherwise on the GPU) would be nice ... will be a substantial overhead in HMC runs on dense machines
