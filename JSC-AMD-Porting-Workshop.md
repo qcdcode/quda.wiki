@@ -1,7 +1,0 @@
-# Compiling
-
-# Running
-
-# Results
-
-# Remarks
